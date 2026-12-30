@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earnings brief agent: PLTR and AVGO, from the filings</title>
+<style>
+:root{--bg:#fbf7f1;--card:#fff;--ink:#2b2118;--sub:#6e5f52;--mute:#9b8d80;--line:#ece3d6;--soft:#f6efe4;--acc:#a8641f;--acc-s:#fbecd9;--up:#1f7a5a;--down:#b3384a;--ok:#1f7a5a}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1511;--card:#231d18;--ink:#f1e9df;--sub:#bfb0a0;--mute:#8f8273;--line:#3a3028;--soft:#2c241e;--acc:#e3a35e;--acc-s:#3a2b1c;--up:#5fcb9c;--down:#f08b98;--ok:#5fcb9c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:26px 20px 60px}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}h1{margin:0;font-size:23px;font-weight:650}
+.badge{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--acc-s);color:var(--acc);font-weight:600}
+.dek{color:var(--sub);margin:6px 0 14px;max-width:780px}
+.story{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:0 0 18px;color:var(--sub)}.story b{color:var(--ink)}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:3px}.seg button{border:0;background:transparent;color:var(--sub);font:inherit;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font:13px/1.2 inherit;font-family:inherit;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:650}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.brief h2{font-size:18px;line-height:1.35;margin:0 0 4px;font-weight:650}
+.meta{font-size:12.5px;color:var(--mute);margin-bottom:12px}.meta a{color:var(--acc)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.num{background:var(--soft);border-radius:10px;padding:9px 11px}.num span{font-size:12px;color:var(--sub);display:flex;justify-content:space-between}.num b{font-size:16px;font-weight:650;display:block;margin-top:2px}
+.tick{color:var(--ok);font-weight:700}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--sub);margin:14px 0 5px;font-weight:650}
+ul{margin:0;padding-left:18px}li{margin:3px 0}
+.trade{background:var(--acc-s);border-radius:10px;padding:10px 12px}
+.fc{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}
+.fc .meter{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.fc .meter i{display:block;height:100%;background:var(--ok)}
+.fc button{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:8px;padding:5px 9px;font:inherit;font-size:12.5px;cursor:pointer}
+.fclist{font-size:12.5px;columns:2;margin-top:8px;color:var(--sub)}.fclist span{display:block}
+.chart{position:relative;height:230px}
+.ct{font-size:13px;color:var(--sub);margin:0 0 6px}
+.trace{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--sub)}
+.foot{font-size:12px;color:var(--mute);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.fclist{columns:1}}
+</style>
+</head>
+<body><main>
+<header>
+<svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--acc-s)"/><rect x="22" y="10" width="14" height="24" rx="7" fill="none" stroke="var(--acc)" stroke-width="2.8"/><path d="M16 28a13 13 0 0 0 26 0M29 41v6M22 50h14" fill="none" stroke="var(--acc)" stroke-width="2.8" stroke-linecap="round"/><path d="M44 22l4-4M46 30h6M44 38l4 4" stroke="var(--acc)" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/></svg>
+<h1>Earnings brief agent</h1><span class="badge" id="mode"></span>
+</header>
+<p class="dek">An agent that turns an earnings report into a one-page brief: the numbers that matter, guidance, what changed, and how the stock has reacted before. It reads the company's own press release from SEC filings, and every number it writes is fact-checked against the sources.</p>
+<p class="story"><b>Why I built this.</b> I trade PLTR and AVGO options around earnings, and on report night I want the signal fast: did growth speed up, did they raise guidance, and how big does this stock usually move? This writes that page for me, and shows its sources.</p>
+
+<div class="bar">
+<div class="seg" role="group" aria-label="Company" id="tk"></div>
+<div class="chips" role="group" aria-label="Report date" id="qs"></div>
+</div>
+
+<div class="grid">
+<div class="card brief" id="brief" aria-live="polite"></div>
+<div>
+<div class="card"><p class="ct">Quarterly revenue (SEC filings), with year-over-year growth</p><div class="chart"><canvas id="rev" role="img"></canvas></div></div>
+<div class="card" style="margin-top:14px"><p class="ct">Next-day stock move after each report</p><div class="chart" style="height:200px"><canvas id="rx" role="img"></canvas></div></div>
+<div class="card" style="margin-top:14px"><p class="ct">Agent trace</p><div class="trace" id="trace"></div></div>
+</div>
+</div>
+<p class="foot" id="foot"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const live=!D.planner.startsWith('demo');$('mode').textContent=live?`Live: ${D.planner}`:'Demo mode: scripted, no AI';
+const NAME={PLTR:'Palantir',AVGO:'Broadcom'};let t='PLTR',i=0,showNums=false;
+$('tk').innerHTML=Object.keys(D.tickers).map(k=>`<button data-t="${k}" aria-pressed="${k===t}">${NAME[k]} · ${k}</button>`).join('');
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{t=b.dataset.t;i=0;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+const fmtDate=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+let revChart,rxChart;
+function render(){
+ const T=D.tickers[t],B=T.briefs;
+ $('qs').innerHTML=B.map((b,k)=>`<button data-i="${k}" aria-pressed="${k===i}">${fmtDate(b.filed)}</button>`).join('');
+ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{i=+b.dataset.i;render()});
+ const x=B[i],b=x.brief,fc=x.factcheck,lab=Object.fromEntries(fc.labeled.map(l=>[l.label,l]));
+ $('brief').innerHTML=`<h2>${esc(b.headline)}</h2><div class="meta">Reported ${fmtDate(x.filed)} · <a href="${x.source}" target="_blank" rel="noopener">Press release on SEC EDGAR ↗</a></div>
+ <div class="nums">${(b.key_numbers||[]).map(n=>`<div class="num"><span>${esc(n.label)}${lab[n.label]?`<span class="tick" title="Matches the reported figure">${lab[n.label].verified?'✓':'✗'}</span>`:''}</span><b>${esc(n.value)}</b></div>`).join('')}</div>
+ ${b.guidance&&b.guidance.length?`<h3>Guidance, in their words</h3><ul>${b.guidance.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+ ${b.what_changed&&b.what_changed.length?`<h3>What changed vs last quarter</h3><ul>${b.what_changed.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+ ${b.how_it_trades?`<h3>How it has traded</h3><div class="trade">${esc(b.how_it_trades)}</div>`:''}
+ ${b.watch_next&&b.watch_next.length?`<h3>Watch next quarter</h3><ul>${b.watch_next.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
+ <div class="fc"><b class="tick">${fc.verified}/${fc.numbers}</b><span>numbers traced to the sources</span><div class="meter" aria-hidden="true"><i style="width:${fc.rate*100}%"></i></div><button id="shown" aria-expanded="${showNums}">${showNums?'Hide':'Show'} numbers</button></div>
+ ${showNums?`<div class="fclist">${fc.detail.map(d=>`<span>${d.verified?'<span class="tick" style="display:inline">✓</span>':'<b style="color:var(--down)">✗</b>'} ${esc(d.text)}</span>`).join('')}</div>`:''}`;
+ $('shown').onclick=()=>{showNums=!showNums;render()};
+ // charts
+ const F=T.financials,lbl=F.map(q=>q.quarter_end.slice(0,7)),cur=B[i].filed,curQ=[...F].filter(q=>q.quarter_end<cur).pop();
+ const data={labels:lbl,datasets:[{type:'bar',label:'Revenue',data:F.map(q=>q.revenue/1e9),backgroundColor:F.map(q=>q===curQ?css('--acc'):css('--acc')+'55'),borderRadius:6,yAxisID:'y'},{type:'line',label:'YoY growth',data:F.map(q=>q.revenue_yoy==null?null:q.revenue_yoy*100),borderColor:css('--ink'),borderWidth:2,pointRadius:3,pointBackgroundColor:css('--ink'),yAxisID:'y1'}]};
+ const grid={color:css('--line')},tick={color:css('--sub')};
+ if(revChart)revChart.destroy();
+ revChart=new Chart($('rev'),{data,options:{animation:false,responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:css('--sub'),boxWidth:10}},tooltip:{callbacks:{label:c=>c.datasetIndex?`YoY growth: ${c.parsed.y.toFixed(0)}%`:`Revenue: $${c.parsed.y.toFixed(2)}B`}}},
+  scales:{x:{grid:{display:false},ticks:{...tick,maxRotation:0,autoSkip:true,maxTicksLimit:6}},y:{grid,ticks:{...tick,callback:v=>'$'+v+'B'}},y1:{position:'right',grid:{display:false},ticks:{...tick,callback:v=>v+'%'}}}}});
+ $('rev').setAttribute('aria-label',`${t} quarterly revenue from $${(F[0].revenue/1e9).toFixed(1)}B to $${(F.at(-1).revenue/1e9).toFixed(1)}B`);
+ const R=[...T.reactions.reactions].reverse();
+ if(rxChart)rxChart.destroy();
+ rxChart=new Chart($('rx'),{type:'bar',data:{labels:R.map(r=>fmtDate(r.filed).replace(/, \d{4}/,"'"+r.filed.slice(2,4))),datasets:[{data:R.map(r=>r.next_day_move*100),backgroundColor:R.map(r=>(r.next_day_move>0?css('--up'):css('--down'))+(r.filed===cur?'':'88')),borderRadius:5}]},
+  options:{animation:false,responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y>0?'+':''}${c.parsed.y.toFixed(1)}% next day`}}},scales:{x:{grid:{display:false},ticks:tick},y:{grid,ticks:{...tick,callback:v=>v+'%'}}}}});
+ $('rx').setAttribute('aria-label','Next-day moves: '+R.map(r=>`${r.filed} ${(r.next_day_move*100).toFixed(1)}%`).join(', '));
+ $('trace').innerHTML=x.trace.map(s=>`→ ${s.tool}${s.input&&s.input.filed?` (${s.input.filed})`:''}`).join('<br>')+`<br><span style="font-family:inherit">${esc(x.planner)} · ${x.seconds}s${live?` · ${x.tokens.input+x.tokens.output} tokens`:''}</span>`;
+}
+render();
+const S=D.summary;
+$('foot').textContent=`Sources: SEC EDGAR 8-K earnings press releases (Exhibit 99.1) and XBRL company facts; Yahoo Finance daily closes. Across ${S.briefs} briefs, ${S.verified} of ${S.numbers} numbers traced to a source and ${S.labeled_ok} of ${S.labeled} headline numbers matched the reported figure for their label. Call transcripts are copyrighted and aren't included. Generated ${D.run_at}. Learning project, not investment advice.`;
+</script>
+</body></html>
